@@ -179,3 +179,7 @@ See [docs/troubleshooting.md](docs/troubleshooting.md).
 See [docs/security.md](docs/security.md). Short version: PrintR is LAN-only by default, requires a strong pairing token, validates uploads, stores files in a dedicated spool folder, and does not support internet/cloud printing.
 
 New pairings use HTTPS and pin the agent certificate fingerprint from its pairing details. Older HTTP pairings remain available only as a temporary compatibility path; remove and re-pair them to restore encrypted printing.
+
+## Licence
+
+PrintR's source code is available under the [MIT licence](LICENSE).
