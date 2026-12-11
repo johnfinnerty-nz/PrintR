@@ -1,0 +1,1 @@
+Android 1.1.1 reduces button and card rounding, fixes Computers tab labels on narrow screens and large text sizes, and reads the Settings version label from the build version. Windows and Linux agents remain at 1.1.0.
