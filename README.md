@@ -180,6 +180,10 @@ See [docs/security.md](docs/security.md). Short version: PrintR is LAN-only by d
 
 New pairings use HTTPS and pin the agent certificate fingerprint from its pairing details. Older HTTP pairings remain available only as a temporary compatibility path; remove and re-pair them to restore encrypted printing.
 
+## Project listing
+
+[PrintR on AlternativeTo](https://alternativeto.net/software/printr/about/).
+
 ## Licence
 
 PrintR's source code is available under the [MIT licence](LICENSE).
