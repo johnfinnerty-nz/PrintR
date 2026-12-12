@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use PrintR in your work, please cite the software as shown below."
+type: software
+title: "PrintR"
+authors:
+  - family-names: "Finnerty"
+    given-names: "John"
+    website: "https://www.johnfinnerty.co.nz/about-john-finnerty.html"
+version: "1.1.1"
+date-released: "2026-09-20"
+repository-code: "https://github.com/johnfinnerty-nz/PrintR"
+url: "https://finnerty.me/projects/printr.html"
+abstract: "PrintR sends print jobs from an Android phone through a Windows or Linux computer on the same local network. Release 1.1.1 includes the Android app at 1.1.1 and the desktop agents at 1.1.0."
