@@ -2,9 +2,13 @@
 
 ## Release artifacts
 
-Windows: run `printr-windows-agent/installer/Package.ps1`. It checks publish success, packages only the self-contained executable and operator notes, and writes a SHA-256 checksum. Existing staging folders remain available for rollback.
+The desktop scripts on this branch copy the repository’s [MIT licence](../LICENSE) into each archive as `LICENSE`. After unpacking, compare that file with the one in the checkout used for the build. It includes John Finnerty’s copyright notice and the permission terms for PrintR. Keep the notice with copies of the software. Check any bundled dependencies separately.
 
-Linux: run `pwsh printr-linux-agent/Package.ps1 -Runtime linux-x64`. The tarball includes the self-contained agent, a user-service installer and instructions. `linux-arm64` is a build option, but requires separate runtime validation. See [Linux setup](../printr-linux-agent/README.md).
+The desktop archives attached to [v1.1.1](https://github.com/johnfinnerty-nz/PrintR/releases/tag/v1.1.1) predate this packaging change.
+
+Windows: run `printr-windows-agent/installer/Package.ps1`. It checks publish success, packages the self-contained executable, operator notes, version file and PrintR licence, and writes a SHA-256 checksum. Existing staging folders remain available for rollback.
+
+Linux: run `pwsh printr-linux-agent/Package.ps1 -Runtime linux-x64`. The tarball includes the self-contained agent, a user-service installer, instructions and the PrintR licence. `linux-arm64` is a build option, but requires separate runtime validation. See [Linux setup](../printr-linux-agent/README.md).
 
 Android: run `gradlew testDebugUnitTest assembleDebug lintDebug` in `printr-android`. Debug APKs are installable for testing. A production release requires a stable private signing key so future updates can install over existing copies. Set `PRINTR_KEYSTORE` (absolute path), `PRINTR_STORE_PASSWORD`, `PRINTR_KEY_ALIAS` and `PRINTR_KEY_PASSWORD`, then run `gradlew testReleaseUnitTest lintRelease assembleRelease`. Without those variables, `assembleRelease` produces an unsigned APK. Keep keys outside the repository and back them up securely.
 

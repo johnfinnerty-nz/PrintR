@@ -7,6 +7,10 @@ param(
 $ErrorActionPreference = "Stop"
 $installerDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $agentDir = Split-Path -Parent $installerDir
+$licensePath = Join-Path (Split-Path -Parent $agentDir) 'LICENSE'
+if (-not (Test-Path -LiteralPath $licensePath -PathType Leaf) -or (Get-Item -LiteralPath $licensePath).Length -eq 0) {
+    throw 'The PrintR licence is missing or empty. Run the packaging script from a complete source checkout.'
+}
 $artifactDir = Join-Path $agentDir "artifacts"
 $buildId = Get-Date -Format 'yyyyMMdd-HHmmss'
 $publishDir = Join-Path $artifactDir "publish-$buildId"
@@ -36,6 +40,7 @@ CSV files print as plain text. This package is not Authenticode-signed.
 Allow the app through Windows Defender Firewall on Private networks when prompted.
 "@
 Set-Content -LiteralPath (Join-Path $packageDir "VERSION.txt") -Value $version
+Copy-Item -LiteralPath $licensePath -Destination $packageDir -Force
 Compress-Archive -Path (Join-Path $packageDir "*") -DestinationPath $zipPath -CompressionLevel Optimal -Force
 $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 Set-Content -LiteralPath "$zipPath.sha256" -Value "$hash  $(Split-Path -Leaf $zipPath)" -Encoding utf8
